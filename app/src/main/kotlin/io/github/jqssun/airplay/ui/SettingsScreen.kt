@@ -57,6 +57,7 @@ fun SettingsScreen(viewModel: MainViewModel) {
     val usbOnly by viewModel.pref(Prefs.USB_ONLY).collectAsState()
     val autoStart by viewModel.pref(Prefs.AUTO_START).collectAsState()
     val bootAutoStart by viewModel.pref(Prefs.BOOT_AUTO_START).collectAsState()
+    val openOnBoot by viewModel.pref(Prefs.OPEN_ON_BOOT).collectAsState()
     val runInBackground by viewModel.pref(Prefs.RUN_IN_BACKGROUND).collectAsState()
     val serverPort by viewModel.pref(Prefs.SERVER_PORT).collectAsState()
     val audioLatencyMs by viewModel.pref(Prefs.AUDIO_LATENCY_MS).collectAsState()
@@ -107,6 +108,13 @@ fun SettingsScreen(viewModel: MainViewModel) {
             description = stringResource(R.string.setting_boot_auto_start_desc),
             checked = bootAutoStart,
             onCheckedChange = { viewModel.set(Prefs.BOOT_AUTO_START, it) }
+        )
+
+        SettingSwitch(
+            title = stringResource(R.string.setting_open_on_boot),
+            description = stringResource(R.string.setting_open_on_boot_desc),
+            checked = openOnBoot,
+            onCheckedChange = { viewModel.set(Prefs.OPEN_ON_BOOT, it) }
         )
 
         SettingSwitch(

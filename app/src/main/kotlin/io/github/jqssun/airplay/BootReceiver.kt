@@ -5,6 +5,7 @@ import android.content.Context
 import android.content.Intent
 import androidx.core.content.ContextCompat
 import io.github.jqssun.airplay.service.AirPlayService
+import io.github.jqssun.airplay.ui.isTvDevice
 
 class BootReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
@@ -17,5 +18,14 @@ class BootReceiver : BroadcastReceiver() {
         val serviceIntent = Intent(context, AirPlayService::class.java)
             .setAction(AirPlayService.ACTION_START_SERVER)
         ContextCompat.startForegroundService(context, serviceIntent)
+
+        // a TV comes up on the idle screen; Home still leaves it
+        if (prefs[Prefs.OPEN_ON_BOOT] && context.isTvDevice()) {
+            runCatching {
+                context.startActivity(
+                    Intent(context, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                )
+            }
+        }
     }
 }

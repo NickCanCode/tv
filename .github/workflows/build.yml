@@ -1,0 +1,36 @@
+name: Build app
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: recursive
+      - uses: actions/setup-java@v6
+        with:
+          distribution: zulu
+          java-version: "21"
+          cache: gradle
+      - name: Build
+        env:
+          BUILD_NUMBER: ${{ github.run_number }}
+        run: |
+          chmod +x ./gradlew
+          ./gradlew assembleRelease --stacktrace
+          cp app/build/outputs/apk/release/app-release.apk tv.apk
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "build-${{ github.run_number }}" tv.apk \
+            --target "$GITHUB_SHA" --title "Build ${{ github.run_number }}" \
+            --notes "$(git log -1 --pretty=%s)"

@@ -5,36 +5,30 @@ plugins {
     alias(libs.plugins.hilt)
 }
 
-import java.util.Properties
-
-val localProps = Properties().apply {
-    rootProject.file("local.properties").takeIf { it.exists() }?.inputStream()?.use(::load)
-}
-
-val allAbis = listOf("arm64-v8a", "armeabi-v7a", "x86_64")
+val allAbis = listOf("arm64-v8a", "armeabi-v7a")
+val buildNumber = System.getenv("BUILD_NUMBER")?.toIntOrNull() ?: 1
 
 android {
     namespace = "io.github.jqssun.airplay"
     compileSdk = 37
     ndkVersion = "27.0.12077973"
 
-    if (localProps.containsKey("storeFile")) {
-        signingConfigs {
-            create("release") {
-                storeFile = file(localProps.getProperty("storeFile"))
-                storePassword = localProps.getProperty("storePassword")
-                keyAlias = localProps.getProperty("keyAlias")
-                keyPassword = localProps.getProperty("keyPassword")
-            }
+    // same key every build, so a new version installs over the old one. See signing/README.md
+    signingConfigs {
+        create("release") {
+            storeFile = rootProject.file("signing/tv.keystore")
+            storePassword = "tv-sideload"
+            keyAlias = "tv"
+            keyPassword = "tv-sideload"
         }
     }
 
     defaultConfig {
-        applicationId = "io.github.jqssun.airplay"
+        applicationId = "com.nickcancode.tv"
         minSdk = 23
         targetSdk = 37
-        versionCode = 36
-        versionName = "0.0.36"
+        versionCode = buildNumber
+        versionName = "0.1.$buildNumber"
 
         externalNativeBuild {
             cmake {
@@ -57,7 +51,7 @@ android {
         release {
             isMinifyEnabled = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-            signingConfigs.findByName("release")?.let { signingConfig = it }
+            signingConfig = signingConfigs.getByName("release")
             ndk { abiFilters += allAbis }
         }
         // debuggable build with HWASan (arm64) + UBSan in native code

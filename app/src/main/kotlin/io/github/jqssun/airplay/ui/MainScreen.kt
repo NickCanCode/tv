@@ -98,6 +98,8 @@ fun MainScreen(
 ) {
     var tab by remember { mutableStateOf(Tab.OVERVIEW) }
     var fullscreen by remember { mutableStateOf(false) }
+    var menuOpen by remember { mutableStateOf(false) }
+    val tv = isTv()
     val pin by viewModel.pinCode.collectAsState()
     val connections by viewModel.connectionCount.collectAsState()
     val audioOnly by viewModel.audioOnly.collectAsState()
@@ -505,6 +507,19 @@ fun MainScreen(
     // exit fullscreen while a pin is being shown so the dialog isn't covered
     LaunchedEffect(pin) {
         if (pin != null) fullscreen = false
+    }
+
+    if (tv && !menuOpen && connections == 0 && pin == null) {
+        val name by viewModel.pref(Prefs.SERVER_NAME).collectAsState()
+        val state by viewModel.serverState.collectAsState()
+        IdleScreen(name, ready = state == ServerState.RUNNING, onMenu = { menuOpen = true })
+        return
+    }
+    if (tv && !fullscreen) {
+        BackHandler(enabled = menuOpen) {
+            menuOpen = false
+            tab = Tab.OVERVIEW
+        }
     }
 
     if (fullscreen) {
