@@ -21,6 +21,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import io.github.jqssun.airplay.R
 import kotlinx.coroutines.delay
@@ -78,15 +79,16 @@ fun IdleScreen(name: String, ready: Boolean, onMenu: () -> Unit) {
             .focusable()
             .padding(horizontal = 56.dp, vertical = 40.dp)
     ) {
-        Text(name, color = IdleStyle.accent, fontSize = 24.sp, fontWeight = FontWeight.SemiBold)
+        Text(name, color = IdleStyle.accent, fontSize = 24.sp, lineHeight = 1.15.em, fontWeight = FontWeight.SemiBold)
         Column(modifier = Modifier.align(Alignment.CenterStart)) {
-            Text(clock.format(now), color = IdleStyle.text, fontSize = IdleStyle.clockSize, fontWeight = FontWeight.Light)
-            Text(day.format(now), color = IdleStyle.text.copy(alpha = 0.8f), fontSize = 28.sp)
+            Text(clock.format(now), color = IdleStyle.text, fontSize = IdleStyle.clockSize, lineHeight = 1.15.em, fontWeight = FontWeight.Light)
+            Text(day.format(now), color = IdleStyle.text.copy(alpha = 0.8f), fontSize = 28.sp, lineHeight = 1.15.em)
         }
         Text(
             text = if (ready) stringResource(R.string.idle_how_to, name) else stringResource(R.string.idle_not_running),
             color = IdleStyle.text.copy(alpha = 0.75f),
             fontSize = 18.sp,
+            lineHeight = 1.15.em,
             modifier = Modifier.align(Alignment.BottomStart)
         )
     }
