@@ -20,6 +20,12 @@ jobs:
           distribution: zulu
           java-version: "21"
           cache: gradle
+      - name: Get the signing key
+        env:
+          SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
+        run: |
+          test -n "$SIGNING_KEY" || { echo "::error::Add the SIGNING_KEY secret first (see signing/README.md)"; exit 1; }
+          printf %s "$SIGNING_KEY" | base64 -d > signing/tv.keystore
       - name: Build
         env:
           BUILD_NUMBER: ${{ github.run_number }}

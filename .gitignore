@@ -10,3 +10,4 @@
 .cxx/
 
 *.jks
+/signing/tv.keystore
