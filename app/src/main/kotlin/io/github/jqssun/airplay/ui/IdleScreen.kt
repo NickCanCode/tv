@@ -53,6 +53,11 @@ fun IdleScreen(name: String, ready: Boolean, onMenu: () -> Unit) {
             delay(60_000 - System.currentTimeMillis() % 60_000)
         }
     }
+    // shift a little every minute so an always-on clock doesn't leave a ghost image
+    val minute = (now.time / 60_000).toInt()
+    val shiftX = (minute % 9 - 4) * 6
+    val shiftY = (minute / 9 % 5 - 2) * 6
+
     val clock = SimpleDateFormat(if (DateFormat.is24HourFormat(context)) "H:mm" else "h:mm", Locale.getDefault())
     val day = SimpleDateFormat("EEEE, MMMM d", Locale.getDefault())
 
@@ -77,6 +82,7 @@ fun IdleScreen(name: String, ready: Boolean, onMenu: () -> Unit) {
             }
             .focusRequester(focus)
             .focusable()
+            .offset(shiftX.dp, shiftY.dp)
             .padding(horizontal = 56.dp, vertical = 40.dp)
     ) {
         Text(name, color = IdleStyle.accent, fontSize = 24.sp, lineHeight = 1.15.em, fontWeight = FontWeight.SemiBold)

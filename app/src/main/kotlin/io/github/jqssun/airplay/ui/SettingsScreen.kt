@@ -57,6 +57,8 @@ fun SettingsScreen(viewModel: MainViewModel) {
     val usbOnly by viewModel.pref(Prefs.USB_ONLY).collectAsState()
     val autoStart by viewModel.pref(Prefs.AUTO_START).collectAsState()
     val bootAutoStart by viewModel.pref(Prefs.BOOT_AUTO_START).collectAsState()
+    val clockAlwaysOn by viewModel.pref(Prefs.CLOCK_ALWAYS_ON).collectAsState()
+    val wakeOnMirror by viewModel.pref(Prefs.WAKE_ON_MIRROR).collectAsState()
     val openOnBoot by viewModel.pref(Prefs.OPEN_ON_BOOT).collectAsState()
     val runInBackground by viewModel.pref(Prefs.RUN_IN_BACKGROUND).collectAsState()
     val serverPort by viewModel.pref(Prefs.SERVER_PORT).collectAsState()
@@ -115,6 +117,20 @@ fun SettingsScreen(viewModel: MainViewModel) {
             description = stringResource(R.string.setting_open_on_boot_desc),
             checked = openOnBoot,
             onCheckedChange = { viewModel.set(Prefs.OPEN_ON_BOOT, it) }
+        )
+
+        SettingSwitch(
+            title = stringResource(R.string.setting_clock_always_on),
+            description = stringResource(R.string.setting_clock_always_on_desc),
+            checked = clockAlwaysOn,
+            onCheckedChange = { viewModel.set(Prefs.CLOCK_ALWAYS_ON, it) }
+        )
+
+        SettingSwitch(
+            title = stringResource(R.string.setting_wake_on_mirror),
+            description = stringResource(R.string.setting_wake_on_mirror_desc),
+            checked = wakeOnMirror,
+            onCheckedChange = { viewModel.set(Prefs.WAKE_ON_MIRROR, it) }
         )
 
         SettingSwitch(

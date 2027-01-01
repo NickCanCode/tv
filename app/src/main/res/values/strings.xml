@@ -3,6 +3,10 @@
     <string name="app_name">nikk\'s tv</string>
     <string name="idle_how_to">On your iPhone: Control Center, Screen Mirroring, %1$s</string>
     <string name="idle_not_running">Not ready yet. Press OK to open the menu.</string>
+    <string name="setting_clock_always_on">Keep the clock on</string>
+    <string name="setting_clock_always_on_desc">The TV won\'t go to sleep while the clock is showing</string>
+    <string name="setting_wake_on_mirror">Wake the TV</string>
+    <string name="setting_wake_on_mirror_desc">Turn the screen on when your phone starts mirroring</string>
     <string name="setting_open_on_boot">Open when the TV starts</string>
     <string name="setting_open_on_boot_desc">Show the clock screen after the TV restarts</string>
 
