@@ -9,7 +9,9 @@ import io.github.jqssun.airplay.ui.isTvDevice
 
 class BootReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
+        // MY_PACKAGE_REPLACED: come back after an update
         if (intent.action != Intent.ACTION_BOOT_COMPLETED &&
+            intent.action != Intent.ACTION_MY_PACKAGE_REPLACED &&
             intent.action != "android.intent.action.QUICKBOOT_POWERON") return
 
         val prefs = context.getSharedPreferences(Prefs.NAME, Context.MODE_PRIVATE)

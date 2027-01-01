@@ -50,6 +50,7 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import io.github.jqssun.airplay.Prefs
 import io.github.jqssun.airplay.R
+import io.github.jqssun.airplay.Updater
 import io.github.jqssun.airplay.service.AirPlayService.ServerState
 import io.github.jqssun.airplay.ui.gestures.BrightnessState
 import io.github.jqssun.airplay.ui.gestures.DoubleTapIndicator
@@ -80,6 +81,7 @@ import androidx.media3.ui.compose.material3.indicator.ProgressSlider
 import kotlin.math.abs
 import kotlin.math.roundToInt
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 
 private enum class Tab(val labelRes: Int, val icon: ImageVector) {
     OVERVIEW(R.string.tab_overview, Icons.Default.Cast),
@@ -512,7 +514,15 @@ fun MainScreen(
     if (tv && !menuOpen && connections == 0 && pin == null) {
         val name by viewModel.pref(Prefs.SERVER_NAME).collectAsState()
         val state by viewModel.serverState.collectAsState()
-        IdleScreen(name, ready = state == ServerState.RUNNING, onMenu = { menuOpen = true })
+        val update by Updater.ready.collectAsState()
+        val context = LocalContext.current
+        val scope = rememberCoroutineScope()
+        IdleScreen(
+            name,
+            ready = state == ServerState.RUNNING,
+            onMenu = { menuOpen = true },
+            onUpdate = update?.let { file -> { scope.launch { Updater.install(context, file) } } }
+        )
         return
     }
     if (tv && !fullscreen) {

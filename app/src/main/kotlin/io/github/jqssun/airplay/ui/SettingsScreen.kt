@@ -59,6 +59,7 @@ fun SettingsScreen(viewModel: MainViewModel) {
     val bootAutoStart by viewModel.pref(Prefs.BOOT_AUTO_START).collectAsState()
     val clockAlwaysOn by viewModel.pref(Prefs.CLOCK_ALWAYS_ON).collectAsState()
     val wakeOnMirror by viewModel.pref(Prefs.WAKE_ON_MIRROR).collectAsState()
+    val autoUpdate by viewModel.pref(Prefs.AUTO_UPDATE).collectAsState()
     val openOnBoot by viewModel.pref(Prefs.OPEN_ON_BOOT).collectAsState()
     val runInBackground by viewModel.pref(Prefs.RUN_IN_BACKGROUND).collectAsState()
     val serverPort by viewModel.pref(Prefs.SERVER_PORT).collectAsState()
@@ -131,6 +132,13 @@ fun SettingsScreen(viewModel: MainViewModel) {
             description = stringResource(R.string.setting_wake_on_mirror_desc),
             checked = wakeOnMirror,
             onCheckedChange = { viewModel.set(Prefs.WAKE_ON_MIRROR, it) }
+        )
+
+        SettingSwitch(
+            title = stringResource(R.string.setting_auto_update),
+            description = stringResource(R.string.setting_auto_update_desc),
+            checked = autoUpdate,
+            onCheckedChange = { viewModel.set(Prefs.AUTO_UPDATE, it) }
         )
 
         SettingSwitch(

@@ -37,14 +37,16 @@ private object IdleStyle {
     val clockSize = 128.sp
 }
 
-private val menuKeys = setOf(
-    Key.DirectionCenter, Key.Enter, Key.NumPadEnter, Key.Menu,
+private val okKeys = setOf(Key.DirectionCenter, Key.Enter, Key.NumPadEnter)
+
+private val menuKeys = okKeys + setOf(
+    Key.Menu,
     Key.DirectionUp, Key.DirectionDown, Key.DirectionLeft, Key.DirectionRight,
 )
 
 /** Shown on a TV while nothing is connected: a clock and how to connect. */
 @Composable
-fun IdleScreen(name: String, ready: Boolean, onMenu: () -> Unit) {
+fun IdleScreen(name: String, ready: Boolean, onMenu: () -> Unit, onUpdate: (() -> Unit)? = null) {
     val context = LocalContext.current
     var now by remember { mutableStateOf(Date()) }
     LaunchedEffect(Unit) {
@@ -76,7 +78,8 @@ fun IdleScreen(name: String, ready: Boolean, onMenu: () -> Unit) {
                     pressed = event.key
                 } else if (event.type == KeyEventType.KeyUp && pressed == event.key) {
                     pressed = null
-                    onMenu()
+                    // with an update waiting, OK installs it and the other keys still open the menu
+                    if (onUpdate != null && event.key in okKeys) onUpdate() else onMenu()
                 }
                 true
             }
@@ -86,6 +89,13 @@ fun IdleScreen(name: String, ready: Boolean, onMenu: () -> Unit) {
             .padding(horizontal = 56.dp, vertical = 40.dp)
     ) {
         Text(name, color = IdleStyle.accent, fontSize = 24.sp, lineHeight = 1.15.em, fontWeight = FontWeight.SemiBold)
+        if (onUpdate != null) {
+            Text(
+                stringResource(R.string.idle_update),
+                color = IdleStyle.accent, fontSize = 18.sp, lineHeight = 1.15.em,
+                modifier = Modifier.align(Alignment.TopEnd)
+            )
+        }
         Column(modifier = Modifier.align(Alignment.CenterStart)) {
             Text(clock.format(now), color = IdleStyle.text, fontSize = IdleStyle.clockSize, lineHeight = 1.15.em, fontWeight = FontWeight.Light)
             Text(day.format(now), color = IdleStyle.text.copy(alpha = 0.8f), fontSize = 28.sp, lineHeight = 1.15.em)

@@ -111,6 +111,7 @@ object Prefs {
     val AUTO_FULLSCREEN = bool("auto_fullscreen", true)
     val KEEP_SCREEN_ON = bool("keep_screen_on", true)
     val CLOCK_ALWAYS_ON = bool("clock_always_on", true)
+    val AUTO_UPDATE = bool("auto_update", true)
     val WAKE_ON_MIRROR = bool("wake_on_mirror", true)
     val ADVERTISE_VIDEO = bool("advertise_video", true, restart = true)
     val ADVERTISE_MIRRORING = bool("advertise_mirroring", true, restart = true)
